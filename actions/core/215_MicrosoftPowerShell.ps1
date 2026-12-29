@@ -34,7 +34,7 @@ Write-LogFile -Message "Functions imported from: $FunctionFile"
 #region Script logic
 
 $App = Get-EvergreenApp -Name "MicrosoftPowerShell" | `
-    Where-Object { $_.Architecture -eq "x64" -and $_.Release -eq "Stable" } | `
+    Where-Object { $_.Architecture -eq "x64" -and $_.Release -eq "LTS" } | `
     Select-Object -First 1
 $OutFile = Save-EvergreenApp -InputObject $App -CustomPath $Path -ErrorAction "Stop"
 Write-LogFile -Message "Microsoft PowerShell $($App.Version) downloaded to: $($OutFile.FullName)"

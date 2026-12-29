@@ -10,10 +10,7 @@ $FunctionFile = "$Env:TEMP\NerdioFunctions.psm1"
 Import-Module -Name $FunctionFile -Force -ErrorAction "Stop"
 Write-LogFile -Message "Functions imported from: $FunctionFile"
 
-$App = [PSCustomObject]@{
-    Version = "2.0.0"
-    URI     = "https://res.cdn.office.net/nativehost/5mttl/installer/v2/indirect/Setup.exe"
-}
+$App = Get-EvergreenApp -Name "MicrosoftOutlook" | Where-Object { $_.Architecture -eq "x64" } 
 $OutlookExe = Save-EvergreenApp -InputObject $App -CustomPath $Path -ErrorAction "Stop"
 Write-LogFile -Message "Downloaded Microsoft Outlook to: $($OutlookExe.FullName)"
 
