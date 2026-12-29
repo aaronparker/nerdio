@@ -15,8 +15,4 @@ $OutlookExe = Save-EvergreenApp -InputObject $App -CustomPath $Path -ErrorAction
 Write-LogFile -Message "Downloaded Microsoft Outlook to: $($OutlookExe.FullName)"
 
 Write-LogFile -Message "Installing Microsoft Outlook"
-$params = @{
-    FilePath     = $OutlookExe.FullName
-    ArgumentList = "--provision true --quiet --start-"
-}
-Start-ProcessWithLog @params
+Add-ProvisionedAppPackage -Online -PackagePath $OutlookExe.FullName -SkipLicense

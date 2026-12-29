@@ -19,10 +19,11 @@ Write-LogFile -Message "Functions imported from: $FunctionFile"
 
 # Trust the PSGallery for modules
 Write-LogFile -Message "Install-PackageProvider: PowerShellGet" -LogLevel 1
-[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
-Install-PackageProvider -Name "PowerShellGet" -MinimumVersion "2.2.5" -Force
-Write-LogFile -Message "Set-PSRepository: PSGallery" -LogLevel 1
 Set-PSRepository -Name "PSGallery" -InstallationPolicy "Trusted"
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
+Install-Module -Name PowerShellGet -Repository PSGallery -Force -AllowClobber
+Install-Module -Name Microsoft.PowerShell.PSResourceGet -Repository PSGallery
+Write-LogFile -Message "Set-PSRepository: PSGallery" -LogLevel 1
 
 # Evergreen: https://eucpilots.com/evergreen/
 # VcRedist: https://vcredist.com/
