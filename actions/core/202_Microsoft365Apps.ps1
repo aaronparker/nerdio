@@ -64,20 +64,24 @@ switch -Regex ((Get-CimInstance -ClassName "CIM_OperatingSystem").Caption) {
 
 #region Use Secure variables in Nerdio Manager to pass a JSON file with the variables list
 if ([System.String]::IsNullOrEmpty($SecureVars.VariablesList)) {
-    $Channel = "MonthlyEnterprise" # Default channel if no secure variable is set
+    $Channel = "Current" # Default channel if no secure variable is set
     $OfficeXml = @"
 <Configuration ID="5028b46a-6503-420f-89ad-46d51283eaf6">
   <Info Description="Microsoft 365 Apps for enterprise 64-bit including Microsoft Word, Excel, PowerPoint, Outlook, OneNote, OneDrive, Teams." />
-  <Add OfficeClientEdition="64" Channel="MonthlyEnterprise" MigrateArch="TRUE">
+  <Add OfficeClientEdition="64" Channel="$Channel" MigrateArch="TRUE">
     <Product ID="O365ProPlusRetail">
+      <Language ID="MatchOS" />
+      <Language ID="MatchPreviousMSI" />
       <Language ID="MatchOS" />
       <Language ID="MatchPreviousMSI" />
       <ExcludeApp ID="Access" />
       <ExcludeApp ID="Groove" />
+      <ExcludeApp ID="OneNote" />
+      <ExcludeApp ID="Outlook" />
       <ExcludeApp ID="OutlookForWindows" />
       <ExcludeApp ID="Publisher" />
       <ExcludeApp ID="Lync" />
-      <ExcludeApp ID="Bing" />
+      <ExcludeApp ID="Teams" />
     </Product>
   </Add>
   <Property Name="SharedComputerLicensing" Value="$SharedComputerLicensing" />
